@@ -1,0 +1,47 @@
+import type { Config } from 'jest';
+
+const config: Config = {
+  preset: 'ts-jest',
+  testEnvironment: 'node',
+  rootDir: '.',
+  roots: ['<rootDir>/libs', '<rootDir>/apps'],
+  testRegex: '\\.spec\\.ts$',
+  moduleFileExtensions: ['ts', 'js', 'json'],
+  moduleNameMapper: {
+    '^@app/auth$': '<rootDir>/libs/auth/src',
+    '^@app/auth/(.*)$': '<rootDir>/libs/auth/src/$1',
+    '^@app/projects$': '<rootDir>/libs/projects/src',
+    '^@app/projects/(.*)$': '<rootDir>/libs/projects/src/$1',
+    '^@app/events$': '<rootDir>/libs/events/src',
+    '^@app/events/(.*)$': '<rootDir>/libs/events/src/$1',
+    '^@app/issues$': '<rootDir>/libs/issues/src',
+    '^@app/issues/(.*)$': '<rootDir>/libs/issues/src/$1',
+    '^@app/severity$': '<rootDir>/libs/severity/src',
+    '^@app/severity/(.*)$': '<rootDir>/libs/severity/src/$1',
+    '^@app/alerts$': '<rootDir>/libs/alerts/src',
+    '^@app/alerts/(.*)$': '<rootDir>/libs/alerts/src/$1',
+    '^@app/redaction$': '<rootDir>/libs/redaction/src',
+    '^@app/redaction/(.*)$': '<rootDir>/libs/redaction/src/$1',
+    '^@app/queue$': '<rootDir>/libs/queue/src',
+    '^@app/queue/(.*)$': '<rootDir>/libs/queue/src/$1',
+    '^@app/database$': '<rootDir>/libs/database/src',
+    '^@app/database/(.*)$': '<rootDir>/libs/database/src/$1',
+    '^@app/common$': '<rootDir>/libs/common/src',
+    '^@app/common/(.*)$': '<rootDir>/libs/common/src/$1',
+  },
+  collectCoverageFrom: [
+    'libs/**/*.ts',
+    'apps/**/*.ts',
+    '!**/*.module.ts',
+    '!**/*.dto.ts',
+    '!**/entities/**',
+    '!**/migrations/**',
+    '!**/main.ts',
+    '!**/index.ts',
+    '!**/data-source.ts',
+  ],
+  coverageDirectory: 'coverage',
+  clearMocks: true,
+};
+
+export default config;

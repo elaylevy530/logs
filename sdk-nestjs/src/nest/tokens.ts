@@ -1,0 +1,2 @@
+export const BUG_INTEL_CLIENT = 'BUG_INTEL_CLIENT';
+export const BUG_INTEL_OPTIONS = 'BUG_INTEL_OPTIONS';
